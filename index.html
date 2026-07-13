@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ولم تدري أنتِ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body {
+    background:#d9cdb4;
+    color:#241a10;
+    font-family:'Noto Naskh Arabic', serif;
+    overflow: hidden;
+  }
+  .book {
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+  }
+  .page {
+    height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    scroll-snap-align:start;
+    position:relative;
+    padding:9vw 8vw;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(0,0,0,0.03), transparent 60%),
+      radial-gradient(ellipse at 80% 85%, rgba(0,0,0,0.035), transparent 60%),
+      #d9cdb4;
+  }
+
+  .num {
+    font-family:'Amiri', serif;
+    color:#6b5c44;
+    font-size:14px;
+    letter-spacing:2px;
+    opacity:.75;
+    margin-bottom:20px;
+  }
+
+  h1.title {
+    font-family:'Amiri', serif;
+    font-size:clamp(30px,7vw,50px);
+    color:#241a10;
+    font-weight:700;
+    line-height:1.6;
+    opacity:0;
+    animation:fadeUp 1.4s ease forwards;
+  }
+  h2.sub {
+    font-family:'Amiri', serif;
+    color:#5a4c38;
+    font-size:clamp(15px,3vw,19px);
+    margin-top:16px;
+    font-weight:400;
+    opacity:0;
+    animation:fadeUp 1.4s ease .3s forwards;
+  }
+
+  .divider {
+    width:70px;
+    height:1.5px;
+    background:#241a10;
+    opacity:.4;
+    margin:24px auto;
+  }
+
+  .verse {
+    font-size:clamp(19px,3.7vw,27px);
+    line-height:2.4;
+    color:#241a10;
+    max-width:660px;
+    font-weight:600;
+    font-family:'Noto Naskh Arabic', serif;
+    opacity:0;
+    transform:translateY(14px);
+  }
+  .verse.show { animation:fadeUp 1.5s ease forwards; }
+
+  @keyframes fadeUp {
+    from{ opacity:0; transform:translateY(18px);}
+    to{ opacity:1; transform:translateY(0);}
+  }
+
+  .hint {
+    position:absolute;
+    bottom:3.5vh;
+    font-family:'Amiri', serif;
+    color:#5a4c38;
+    font-size:13px;
+    opacity:.6;
+    letter-spacing:2px;
+  }
+
+  .song-page video {
+    width:min(78vw,340px);
+    border:1px solid rgba(36,26,16,0.4);
+    box-shadow:0 0 24px rgba(36,26,16,0.12);
+    border-radius: 8px;
+  }
+  .song-title {
+    font-family:'Amiri', serif;
+    color:#241a10;
+    font-size:clamp(22px,5vw,30px);
+    margin-bottom:22px;
+    opacity:0;
+    animation:fadeUp 1.4s ease forwards;
+  }
+  .song-note {
+    color:#5a4c38;
+    font-size:15px;
+    margin-top:22px;
+    max-width:520px;
+    line-height:2;
+    opacity:0;
+    animation:fadeUp 1.4s ease .3s forwards;
+  }
+
+  /* زر التشغيل للمساعدة في سياسات المتصفح */
+  #play-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: #241a10;
+    color: #d9cdb4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: 'Amiri', serif;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<button id="play-btn">تشغيل الموسيقى 🎵</button>
+
+<div class="book" id="book">
+
+  <!-- الغلاف -->
+  <section class="page">
+    <h1 class="title">ولم تدري أنتِ</h1>
+    <div class="divider"></div>
+    <h2 class="sub">قصائدُ لم تُقرأ إلا في الصمت</h2>
+    <div class="hint">مرّر لتقرأ ↑</div>
+  </section>
+
+  <!-- 1 -->
+  <section class="page">
+    <div class="num">01</div>
+    <p class="verse">مررتِ كما يمرُّ الضوءُ في نافذةٍ عمياء<br>
+    فأبصرَ القلبُ ما لم تُبصره العينان من قبلُ<br>
+    وعرَفتُ حينَها أنَّ ثمّةَ فصلًا في العمرِ<br>
+    سيُكتَبُ باسمِكِ، ولن تعلمي أنَّكِ عنوانُه</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="page">
+    <div class="num">02</div>
+    <p class="verse">ليس جمالُكِ ما يُدهشني وحدَه<br>
+    بل هذا الحضورُ الهادئُ الذي تتركينَه خلفَكِ<br>
+    كأنَّ المكانَ يظلُّ مُعطَّرًا بكِ طويلًا<br>
+    وأنا أتنفَّسُ ذلك الأثرَ حينَ تغيبين</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="page">
+    <div class="num">03</div>
+    <p class="verse">ضحكتُكِ وحدَها كفيلةٌ أن توقفَ الزمنَ قليلًا<br>
+    وأنا واحدٌ من الذين يقفون عند حافةِ تلك اللحظةِ<br>
+    يحاولون أن يحفظوا صداها في مكانٍ آمنٍ من القلبِ<br>
+    لعلَّهم يستعيرونَها يومَ يشتدُّ بهمُ الوحشةُ</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="page">
+    <div class="num">04</div>
+    <p class="verse">في عينيكِ حكايةٌ لا تُقالُ بالحروفِ<br>
+    وأنا أقرأُ فيهما كلَّ مرةٍ نسخةً جديدةً منِّي<br>
+    فلا أدري أأنتِ منْ تُنيرينَ الطريقَ إليَّ<br>
+    أم أنا منْ ضلَّ فوجدَ في عينيكِ وطنًا</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="page">
+    <div class="num">05</div>
+    <p class="verse">أُحبُّ أن أسمعَكِ تتحدثينَ عن أشياءَ لا قيمةَ لها عند غيري<br>
+    فيصيرُ صوتُكِ عندي ترتيلًا يُنسيني ضجيجَ العالَمِ<br>
+    وأنتظرُ يومًا يأتي فيه دوري لأتحدَّثَ<br>
+    وتُصغي أنتِ، ولو للحظةٍ واحدةٍ لا غير</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="page">
+    <div class="num">06</div>
+    <p class="verse">ألاحظُ فيكِ تفاصيلَ لم تنتبهي إليها يومًا<br>
+    وقفتُكِ، إيماءةُ يدِكِ، حتى صمتُكِ له نكهةٌ خاصةٌ<br>
+    فصرتُ أجمعُ هذه الأشياءَ الصغيرةَ كأنَّها كنزٌ<br>
+    وأخفيه في مكانٍ لا يعرفُ عنه أحدٌ سواي</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="page">
+    <div class="num">07</div>
+    <p class="verse">أخافُ عليكِ من بعيدٍ وأنتِ لا تعلمينَ أنِّي موجودٌ أصلًا<br>
+    فإذا بدا عليكِ التعبُ، ثقُلَ يومي كلُّه<br>
+    وحملتُ عنكِ همًّا لم تطلبيه منِّي<br>
+    فأنتِ لا تدرينَ أنَّ قلبًا يتابعُكِ في صمتٍ تامٍّ</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="page">
+    <div class="num">08</div>
+    <p class="verse">أتمنَّى أن أعرِفَكِ أكثرَ، لا أن أكتفيَ برؤيتِكِ من بعيدٍ<br>
+    أتمنَّى أن أعرفَ ما الذي يُضحِكُكِ، وما الذي يُوجِعُكِ<br>
+    وأن أصيرَ يومًا من الذين تتذكَّرينَهم<br>
+    لا من الذين يمرُّون فتنسينَ حتى أسماءَهم</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="page">
+    <div class="num">09</div>
+    <p class="verse">أكثرُ ما أخشاه أن تظلِّي لا تعلمينَ<br>
+    وأن يبقى هذا كلُّه سرًّا لا يعرِفُه إلا أنا<br>
+    فتمضينَ في يومِكِ عاديةً كأنَّ شيئًا لم يكنْ<br>
+    وأنا وحدي أحمِلُ فصلًا كاملًا كُتِبَ باسمِكِ</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="page">
+    <div class="num">10</div>
+    <p class="verse">إن جاء يومٌ وأحسستِ بي، ولو للحظةٍ عابرةٍ<br>
+    فأريدُكِ أن تعرفي أنَّ كلَّ هذا كان صادقًا منذ البداية<br>
+    لم يكنْ عبثًا، ولم يكنْ وقتًا أُهدِرُه سُدى<br>
+    بل كان انتظارًا يليقُ بمن تستحقُّ أن يُنتظَر</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="page">
+    <div class="num">11</div>
+    <p class="verse">أصبرُ، لأنَّ ما يستحقُّ لا يأتي مسرعًا<br>
+    وأنتِ ممَّن يستحقُّ الصبرَ بكلِّ معنى الكلمةِ<br>
+    فلا أستعجلُ قدرًا، ولا أُلحُّ على بابٍ لم يُفتَحْ بعدُ<br>
+    لكنِّي أيضًا لا أنسى، ولا أتبدَّلُ</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="page">
+    <div class="num">12</div>
+    <p class="verse">أدعو لكِ في خلوتي وأنتِ لا تعلمينَ مَنِ الداعي<br>
+    أدعو أن يطيبَ يومُكِ، وأن يكبرَ فرحُكِ<br>
+    ولو لم يكنْ لي مكانٌ في ذلك الفرحِ<br>
+    فحسبي أنِّي كنتُ سببًا خفيًّا في ابتسامةٍ لم تعرفي مصدرَها</p>
+  </section>
+
+  <!-- 13 -->
+  <section class="page">
+    <div class="num">13</div>
+    <p class="verse">حين أراكِ سعيدةً، يهدأُ شيءٌ في داخلي لا أفهمُه<br>
+    كأنَّ فرحَكِ يصلُني حتى وإن كنتُ بعيدًا عنكِ تمامًا<br>
+    وهذا وحدَه كافٍ ليجعلَني أرضى بهذه المسافةِ<br>
+    التي تفصلُ بيني وبينَ أن أكونَ جزءًا من قصتِكِ</p>
+  </section>
+
+  <!-- 14 -->
+  <section class="page">
+    <div class="num">14</div>
+    <p class="verse">وحين أراكِ حزينةً ولا أملكُ أن أفعلَ شيئًا<br>
+    يصعُبُ عليَّ أن أظلَّ متفرِّجًا لا غير<br>
+    فأتمنَّى لو أوصلُ إليكِ أنِّي هنا<br>
+    لكنِّي أُدرِكُ أنَّ هذا ليس أوانيَ بعدُ</p>
+  </section>
+
+  <!-- 15 -->
+  <section class="page">
+    <div class="num">15</div>
+    <p class="verse">أحترمُ مسافتَكِ، ولا أريدُ يومًا أن أُزعِجَكِ<br>
+    فمشاعري تخصُّني وحدي، ولستُ أُحمِّلُكِ وزنَها<br>
+    يكفيني أن أُحبَّكِ في هدوءٍ لا يُسمَعُ له صوتٌ<br>
+    ولا أريدُ لشيءٍ أن يكسرَ سكينةَ عالَمِكِ</p>
+  </section>
+
+  <!-- 16 -->
+  <section class="page">
+    <div class="num">16</div>
+    <p class="verse">نعم، أعترفُ أنِّي مُعجَبٌ بكِ منذ زمنٍ بعيدٍ<br>
+    لكنَّ هذا الاعترافَ يبقى بيني وبين نفسي فقط<br>
+    فبعضُ المشاعرِ تزدادُ جمالًا حين تظلُّ في الظلِّ<br>
+    وحين لا يُطالِبُ صاحبُها إلا بأن تبقى صادقةً</p>
+  </section>
+
+  <!-- 17 -->
+  <section class="page">
+    <div class="num">17</div>
+    <p class="verse">مهما طالَ الزمنُ، وأنتِ لا تدرينَ<br>
+    سيبقى في القلبِ ركنٌ صغيرٌ محفوظٌ باسمِكِ وحدَكِ<br>
+    وسيبقى هذا الحبُّ كما كان في أوَّلِ يومٍ<br>
+    صادقًا... وساكنًا... ولم تدري أنتِ</p>
+  </section>
+
+  <!-- صفحة الأغنية -->
+  <section class="page song-page" id="song-section">
+    <div class="song-title">وهذي أغنيتُكِ ..</div>
+    <video id="myVideo" controls playsinline loop>
+      <source src="song.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+    <p class="song-note">كلُّ كلمةٍ فيها، كانت تفكيري فيكِ</p>
+  </section>
+
+</div>
+
+<script>
+  const verses = document.querySelectorAll('.verse');
+  const video = document.getElementById('myVideo');
+  const playBtn = document.getElementById('play-btn');
+  const songSection = document.getElementById('song-section');
+
+  // مراقبة ظهور الأبيات
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); }
+    });
+  },{threshold:0.4});
+  verses.forEach(v=>obs.observe(v));
+
+  // مراقبة ظهور صفحة الأغنية لتشغيلها تلقائياً
+  const videoObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        video.play().catch(err => {
+          console.log("Auto-play blocked, showing play button");
+          playBtn.style.display = 'block';
+        });
+      } else {
+        video.pause();
+      }
+    });
+  },{threshold:0.5});
+  videoObs.observe(songSection);
+
+  // زر التشغيل اليدوي في حال حظر المتصفح للتشغيل التلقائي
+  playBtn.addEventListener('click', () => {
+    video.play();
+    playBtn.style.display = 'none';
+  });
+</script>
+</body>
+</html>
